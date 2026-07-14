@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>APK 下载页面</title>
+    <!-- 使用 Nunito 字体 (现代圆润) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 图标库 (免费) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #e6f0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            color: #1e2a3a;
+        }
+
+        .download-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 40px 30px 45px;
+            box-shadow: 0 30px 50px rgba(0, 20, 30, 0.12), 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .download-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 40px 60px rgba(0, 30, 40, 0.15);
+        }
+
+        /* 应用图标 + 名称 */
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #3a7bd5, #3a5fd5);
+            border-radius: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 15px 30px -8px rgba(58, 95, 213, 0.3);
+            color: white;
+            font-size: 48px;
+            transition: transform 0.2s;
+        }
+
+        .app-icon i {
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .app-name {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #0b1a2b;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .app-sub {
+            font-size: 16px;
+            font-weight: 400;
+            color: #4a5b6e;
+            margin-bottom: 28px;
+            padding: 0 6px;
+            border-bottom: 1px dashed rgba(58, 95, 213, 0.15);
+            padding-bottom: 18px;
+        }
+
+        .app-version {
+            display: inline-block;
+            background: rgba(58, 95, 213, 0.10);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #3a5fd5;
+            letter-spacing: 0.3px;
+            margin-bottom: 18px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(58, 95, 213, 0.08);
+        }
+
+        .app-description {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 18px 20px;
+            margin: 18px 0 28px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #1f3347;
+            border: 1px solid rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .app-description i {
+            color: #3a7bd5;
+            margin-right: 6px;
+        }
+
+        /* 下载按钮 - 主 CTA */
+        .download-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, #3a7bd5, #2b5fc7);
+            border: none;
+            padding: 18px 28px;
+            border-radius: 60px;
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 15px 30px -6px rgba(58, 95, 213, 0.35);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+        }
+
+        .download-btn i {
+            font-size: 28px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, #4a8ae0, #2f66d0);
+            transform: scale(1.02);
+            box-shadow: 0 20px 35px -6px rgba(58, 95, 213, 0.45);
+        }
+
+        .download-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 8px 15px -4px rgba(58, 95, 213, 0.4);
+        }
+
+        /* 辅助信息 / 文件大小 */
+        .file-meta {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #4b637a;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 12px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .file-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .file-meta i {
+            color: #3a7bd5;
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .security-note {
+            margin-top: 28px;
+            font-size: 13px;
+            color: #5b6f84;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 12px 14px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+            width: auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .security-note i {
+            margin-right: 8px;
+            color: #2e7d32;
+        }
+
+        /* 简单响应式调整 */
+        @media (max-width: 480px) {
+            .download-card {
+                padding: 30px 20px 32px;
+                border-radius: 36px;
+            }
+            .app-name {
+                font-size: 28px;
+            }
+            .download-btn {
+                font-size: 20px;
+                padding: 16px 20px;
+            }
+            .file-meta {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 12px 20px;
+                justify-content: center;
+            }
+            .app-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 38px;
+                border-radius: 24px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .download-btn {
+                font-size: 18px;
+                padding: 14px 16px;
+                gap: 10px;
+            }
+            .download-btn i {
+                font-size: 22px;
+            }
+            .app-description {
+                font-size: 14px;
+                padding: 14px 16px;
+            }
+        }
+
+        /* 禁用点击抖动 (保留反馈) */
+        .download-btn:focus-visible {
+            outline: 3px solid #2b5fc7;
+            outline-offset: 3px;
+        }
+
+        /* 自定义滚动 (优雅) */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b0c8dd;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="download-card" role="main" aria-labelledby="app-title">
+        <!-- 应用图标 (用字体图标模拟) -->
+        <div class="app-icon" aria-hidden="true">
+            <i class="fas fa-cube"></i>
+        </div>
+
+        <h1 id="app-title" class="app-name">全能工具箱</h1>
+        <div class="app-sub">轻量 · 智能 · 安全</div>
+
+        <!-- 版本号 -->
+        <div class="app-version">
+            <i class="fas fa-code-branch" style="margin-right: 6px;"></i> v3.2.6 · 稳定版
+        </div>
+
+        <!-- 简短描述 -->
+        <div class="app-description">
+            <i class="fas fa-check-circle"></i> 优化系统、清理垃圾、保护隐私，一键完成。<br>
+            <span style="display: inline-block; margin-top: 6px; font-size: 14px; opacity: 0.8;">
+                <i class="fas fa-shield-alt" style="margin-right: 4px;"></i> 已通过安全检测
+            </span>
+        </div>
+
+        <!-- 主下载按钮 (模拟APK下载) -->
+        <a href="#" class="download-btn" id="downloadApkBtn" role="button" aria-label="下载 APK 安装包">
+            <i class="fas fa-download" aria-hidden="true"></i> 
+            下载 APK
+            <span style="font-weight: 400; font-size: 0.6em; opacity: 0.8; margin-left: 4px;">.apk</span>
+        </a>
+
+        <!-- 文件信息 -->
+        <div class="file-meta">
+            <span><i class="fas fa-hdd"></i> 25.6 MB</span>
+            <span><i class="fas fa-android"></i> 5.0+</span>
+            <span><i class="fas fa-clock"></i> 2026.07.14</span>
+        </div>
+
+        <!-- 安全提示 -->
+        <div class="security-note">
+            <i class="fas fa-lock"></i> 官方签名 · 无广告 · 安全下载
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const downloadBtn = document.getElementById('downloadApkBtn');
+
+            // 模拟下载行为：显示一个友好的弹窗提示（因为实际没有apk文件，仅做演示）
+            function handleDownload(e) {
+                e.preventDefault();  // 阻止默认跳转
+
+                // 创建一个小提示 (不依赖第三方库)
+                const toast = document.createElement('div');
+                toast.style.position = 'fixed';
+                toast.style.bottom = '30px';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.background = 'rgba(20, 30, 45, 0.9)';
+                toast.style.backdropFilter = 'blur(10px)';
+                toast.style.color = '#fff';
+                toast.style.padding = '16px 28px';
+                toast.style.borderRadius = '60px';
+                toast.style.fontFamily = '"Nunito", sans-serif';
+                toast.style.fontWeight = '600';
+                toast.style.fontSize = '16px';
+                toast.style.boxShadow = '0 15px 35px rgba(0,0,0,0.3)';
+                toast.style.border = '1px solid rgba(255,255,255,0.15)';
+                toast.style.zIndex = '9999';
+                toast.style.display = 'flex';
+                toast.style.alignItems = 'center';
+                toast.style.gap = '12px';
+                toast.style.letterSpacing = '0.3px';
+                toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(20px)';
+
+                // 图标和文字
+                toast.innerHTML = `
+                    <i class="fas fa-check-circle" style="color: #66bb6a; font-size: 22px;"></i>
+                    <span>模拟下载：全能工具箱_v3.2.6.apk</span>
+                    <span style="font-weight: 400; opacity: 0.7; font-size: 14px; margin-left: 4px;">(演示)</span>
+                `;
+
+                document.body.appendChild(toast);
+
+                // 触发进入动画
+                requestAnimationFrame(() => {
+                    toast.style.opacity = '1';
+                    toast.style.transform = 'translateX(-50%) translateY(0)';
+                });
+
+                // 5秒后自动消失
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(-50%) translateY(20px)';
+                    setTimeout(() => {
+                        if (toast.parentNode) toast.parentNode.removeChild(toast);
+                    }, 400);
+                }, 5000);
+
+                // 可选: 额外控制台提醒
+                console.log('[APK 下载] 用户点击下载 (演示模式)');
+            }
+
+            // 绑定点击事件
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', handleDownload);
+            }
+
+            // 增加键盘可访问性 (回车/空格触发)
+            downloadBtn.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+
+            // 让按钮可聚焦 (默认a标签可聚焦)
+            downloadBtn.setAttribute('tabindex', '0');
+
+        })();
+    </script>
+
+    <!-- 附加说明：页面完全模拟APK下载页，无真实apk链接，仅用于演示 -->
+    <!-- 在实际使用时，将 href="#" 替换为真实APK文件URL，并移除模拟弹窗逻辑即可 -->
+</body>
+</html>
